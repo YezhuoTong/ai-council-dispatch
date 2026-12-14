@@ -1,0 +1,88 @@
+.decisionNumber { color:var(--accent); font-size:12px; }
+.modal.wide:has(.decisionLibrary) { width:min(940px,95vw); overflow:hidden; }
+.decisionLibrary {
+  height:min(675px,calc(86vh - 65px));
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(228px,28vw,286px);
+  grid-template-rows:auto minmax(0,1fr);
+  color:var(--ink); font-size:13px;
+}
+.decisionLibrary button:not(.primary) {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:4px 5px; border-radius:5px; color:var(--accent); font-size:12px;
+}
+.decisionLibrary button:not(.primary):hover:enabled { background:#e9f1e8; }
+.decisionLibrary small { color:#6a766d; font-size:12px; }
+.decisionTools, .decisionTools label, .decisionGroupTop, .decisionRow, .decisionRow label,
+.decisionBy, .decisionTrayTop, .decisionTray li > div {
+  display:flex; align-items:center; gap:7px;
+}
+.decisionTools { padding:14px 18px; border-bottom:1px solid var(--line); }
+.decisionTools label, .decisionTools select {
+  border-radius:8px; border:1px solid #dfe4da; background:white;
+  height:33px; padding:0 9px;
+}
+.decisionTools label { color:#65756b; flex:1; min-width:70px; }
+.decisionTools input { background:none; outline:none; color:var(--ink); min-width:0; flex:1; border:none; }
+.decisionTools label:focus-within { outline:2px solid #65947e; }
+.decisionTools input:focus-visible { outline:none; }
+.decisionList { padding:0 18px 14px; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+.decisionGroup { padding:15px 0; }
+.decisionGroup + .decisionGroup { border-top:1px solid var(--line); }
+.decisionGroupTop b { font-size:14px; }
+.decisionGroupTop > span { color:var(--accent); font-weight:550; }
+.decisionGroupTop button, .decisionRow button { margin-left:auto; }
+.decisionQuestion, .decisionTitle, .decisionTray li > span {
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere;
+}
+.decisionQuestion { color:#505d54; line-height:1.55; margin:4px 0 8px; }
+.decisionReason, .decisionPending, .decisionEmpty { margin:10px 0; color:#626e64; overflow-wrap:anywhere; }
+.decisionReason { border-left:2px solid #8eaf91; padding-left:9px; white-space:pre-wrap; }
+.decisionEntry { margin-top:7px; background:white; border:1px solid var(--line); border-radius:10px; padding:8px 11px; }
+.decisionEntry.staged { background:#f6faf4; border-color:#84a88a; }
+.decisionRow { flex-wrap:wrap; gap:4px 7px; }
+.decisionRow input { width:15px; height:15px; margin:0; accent-color:var(--accent); }
+.decisionRow label:has(input:enabled), .decisionRow input:enabled { cursor:pointer; }
+.decisionRow .picked { color:#236849; background:#e9f3ea; padding:1px 5px; border-radius:4px; }
+.decisionBy { gap:4px; color:#505f54; font-size:12px; overflow-wrap:anywhere; min-width:0; }
+.decisionBy small { font-size:11px; }
+.decisionTitle { margin:3px 0 2px 22px; font-size:14px; font-weight:550; }
+.decisionEntry pre { margin:5px 0; padding:9px 10px; background:#f5f6f2; font:inherit; white-space:pre-wrap;
+  overflow-wrap:anywhere; line-height:1.7; max-height:34vh; overflow:auto; border-radius:6px; user-select:text; }
+.decisionIdle { display:block; margin:3px 0 1px 22px; }
+.decisionDeliveries { margin:6px 0 0 18px; padding-top:5px; border-top:1px solid #edf0ea; }
+.decisionLibrary button.decisionDelivery { width:100%; gap:6px; flex-wrap:wrap; color:#4d5b50; }
+.decisionDelivery span { overflow-wrap:anywhere; }
+.decisionDelivery b { margin-left:auto; font-weight:500; color:#5f7266; }
+.decisionDelivery[data-stage="review"] b, .decisionDelivery[data-stage="attention"] b { color:#885b24; }
+.decisionDelivery[data-stage="accepted"] b { color:#20704a; }
+.decisionTray {
+  grid-column:2; grid-row:1 / -1; display:flex; flex-direction:column;
+  border-left:1px solid var(--line); background:#f5f6f1; padding:15px 14px 12px;
+}
+.decisionTrayTop { justify-content:space-between; min-height:30px; font-size:14px; }
+.decisionQueue { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; margin:6px 0; }
+.decisionQueue p { font-size:12px; line-height:1.7; color:#627067; margin:2px 0 8px; }
+.decisionTray ol { padding:0; list-style:none; margin:5px 0; }
+.decisionTray li { border-top:1px solid #dce5d8; padding:9px 0; }
+.decisionTray li > div { gap:1px; }
+.decisionTray li b { margin-right:auto; font-size:12px; }
+.decisionTray li > span { font-size:12px; color:#5f6b61; margin-top:3px; }
+.decisionTray li > small { display:block; font-size:11px; margin-top:3px; overflow-wrap:anywhere; }
+.decisionCommit { display:grid; gap:6px; text-align:center; font-variant-numeric:tabular-nums; }
+.decisionCommit [role=alert] { margin:0; color:#8b4e23; font-size:12px; text-align:left; overflow-wrap:anywhere;
+  max-height:64px; overflow:auto; }
+.decisionCommit .primary { justify-content:center; min-height:35px; }
+@media (max-width:780px) {
+  .decisionBy small,.decisionDelivery small,.decisionTools > small { display:none; }
+  .decisionTools,.decisionTray { padding:10px; }
+  .decisionList { padding-inline:10px; }
+  .decisionDeliveries { margin-left:0; }
+  .decisionGroupTop { flex-wrap:wrap; gap:5px; }
+  .decisionGroupTop small { font-size:11px; }
+  .top .libraryButton span { display:none; }
+}
+@media (max-height:580px) {
+  .decisionTray { padding:7px 10px; }
+  .decisionTools { padding-block:8px; }
+  .decisionCommit { gap:3px; }
+}

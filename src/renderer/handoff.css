@@ -1,0 +1,83 @@
+.thread .handoff {
+  background: #fcfdf9;
+  border: 1px solid #dfe5da;
+  border-inline-start: 3px solid #99ae92;
+  padding: 8px 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.handoff > summary { align-items: flex-start; }
+.handoff > summary::before { padding-top: 3px; }
+.handoff > summary:focus-visible, .handoffNative > summary:focus-visible {
+  outline: 2px solid #607c5c;
+  outline-offset: 3px;
+}
+.childTask.handoff > summary > .handoffHeader {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  white-space: normal;
+  overflow: visible;
+}
+.handoffParties {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #53614f;
+  font-size: 12px;
+}
+.handoffParties .avatar { margin-right: 2px; }
+.handoffParties b { color: #293a2b; }
+.handoffState {
+  font-size: 11px;
+  color: #47634b;
+  background: #edf2e8;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+.handoffState.issue { color: #83462e; background: #faede2; }
+.handoffTitle {
+  grid-column: 1 / -1;
+  color: #646d61;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.handoffBody { margin: 10px 0 0 16px; }
+.handoffContract, .handoffChecks { margin: 8px 0; font-size: 12px; }
+.handoffContract summary, .handoffChecks summary { color: #53654f; }
+.handoffChecks ul { padding-inline-start: 18px; }
+.handoffSpec {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 12px;
+  font-size: 12px;
+}
+.handoffSpec dt, .handoffFiles { color: #5f6b5c; }
+.handoffSpec dd { margin: 0; white-space: pre-wrap; }
+.handoffFiles { margin: 8px 0; font-size: 12px; }
+.handoffReads { margin: 9px 0; font-size: 12px; }
+.handoffReads h4 { font-size: inherit; margin: 0; font-weight: 600; }
+.handoffReads small { font-weight: 400; color: #64705e; margin-left: 5px; }
+.handoffReads ul { list-style: none; margin: 4px 0; padding: 0; }
+.handoffReads li { margin: 3px 0; }
+.handoffReads summary { color: #435d46; width: fit-content; }
+.handoffReads pre { max-height: 16rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.handoffError { margin: 8px 0; font-size: 12px; color: #874637; }
+.handoffReceipt { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.handoffReceipt h4 { margin: 0; font-size: 12px; font-weight: 600; }
+.handoffNative { margin: 10px 0 2px; }
+.handoffNative > summary { color: #5b6b57; font-size: 12px; }
+.inboxLine {
+  display: flex;
+  align-items: flex-start;
+  color: #536950;
+  gap: 7px;
+  margin: 10px 0 18px;
+  font-size: 12px;
+}
+.inboxLine svg { flex: 0 0 auto; margin-top: 1px; }

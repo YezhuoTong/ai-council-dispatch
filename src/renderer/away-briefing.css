@@ -1,0 +1,16 @@
+.awayToggle { position: relative; }
+.awayToggle.active::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; top: 3px; right: 3px; background: #327652; }
+.awayBrief { max-height: 75vh; overflow-y: auto; }
+.awayHead,.awayActions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.awayHead strong,.awayGroup h3 { overflow-wrap: anywhere; }
+.awayDates,.awayEmpty,.awayGroup h4 { color: var(--muted); font-size: 12px; }
+.awayGroup { padding: 12px 0; border-top: 1px solid var(--line); }
+.awayGroup h3 { margin: 0 0 7px; font-size: 14px; }
+.awayGroup h4 { margin: 9px 0 5px; font-weight: 500; }
+.awayItems { display: grid; gap: 3px; list-style: none; padding: 0; margin: 0; }
+.awayItem { display: grid; width: 100%; gap: 2px 9px; grid-template-columns: auto 1fr auto; padding: 6px 8px; text-align: left; background: #f5f7f3; color: var(--ink); border: 0; border-radius: 5px; align-items: baseline; font-size: 12px; }
+.awayItem:hover { background: #e8eee6; }
+.awayItem time { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.awayItem small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.awayActions { justify-content: flex-start; margin-top: 12px; }
+.awayError { color: #983d35; }

@@ -1,0 +1,65 @@
+.previewChecks {
+  display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
+  max-height: min(45%, 440px); background: #fcfcf9; border-top: 1px solid var(--line); font-size: 12px;
+}
+.checkHeader, .checkHeader h3, .checkAdd, .checkCardHead, .checkTitle, .checkReplay,
+.checkRunTop, .checkFormFoot, .checkRemove { display: flex; align-items: center; gap: 6px; }
+.checkHeader { flex: 0 0 auto; padding: 6px 12px 4px; min-height: 32px; }
+.checkHeader h3 { margin: 0 auto 0 0; font-size: 12px; }
+.checkHeader button.ib { width: 23px; height: 23px; }
+.checkScroll { overflow-y: auto; overflow-x: hidden; min-height: 0; padding: 0 12px 7px; }
+.previewChecks button:not(.ib) {
+  border: 0; background: transparent; padding: 2px 4px; font-size: 12px; border-radius: 4px;
+}
+.previewChecks button:not(.ib):hover:not(:disabled) { background: #edf2eb; }
+.previewChecks button:disabled { opacity: .48; }
+.checkAdd, .checkReplay, .checkRunTop button { color: #285d41; }
+.checkMuted { color: var(--muted); margin: 4px 0; }
+.checkError { padding: 5px 7px; margin-bottom: 5px; background: #fbefe4; color: #754821; overflow-wrap: anywhere; }
+.checkError button { text-decoration: underline; }
+.checkCreate { padding: 8px; border: 1px solid #d6dfd0; border-radius: 6px; margin: 4px 0 8px; }
+.checkCreate label { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.checkCreate label input, .checkCreate label select {
+  flex: 1; min-width: 0; height: 26px; padding: 2px 6px; border: 1px solid var(--line);
+  border-radius: 4px; font: inherit; background: white;
+}
+.checkFormFoot span { flex: 1; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.previewChecks button.checkPrimary { background: #31543e; color: white; padding: 4px 8px; }
+.previewChecks button.checkPrimary:hover:not(:disabled) { background: #284835; }
+.checkCard { border-top: 1px solid #e4e6de; }
+.checkCardHead { min-height: 33px; }
+.previewChecks .checkTitle {
+  flex: 1; min-width: 0; text-align: left; padding-left: 0; color: var(--ink);
+}
+.checkTitle b { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; font-size: 12px; }
+.checkBadge { white-space: nowrap; color: var(--muted); font-size: 11px; }
+.checkBadge[data-verdict="passed"], .checkRun[data-verdict="passed"] strong { color: #2b6543; }
+.checkBadge[data-verdict="different"], .checkRun[data-verdict="different"] strong { color: #894a17; }
+.checkBadge[data-verdict="unavailable"], .checkRun[data-verdict="unavailable"] strong { color: #7e4955; }
+.checkDetail { padding: 0 2px 6px 19px; }
+.checkLocation { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--muted); overflow-wrap: anywhere; }
+.previewChecks .checkLocation button { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; color: #42644c; padding: 0; font-size: 11px; text-align: left; }
+.checkLocation svg { flex: 0 0 auto; }
+.checkControls { margin: 3px 0; font-size: 12px; }
+.checkFold { margin: 4px 0; }
+.checkFold summary, .checkHistory details > summary { cursor: pointer; color: #385040; }
+.checkRun { margin: 7px 0 3px; border-left: 2px solid #aebda9; padding: 1px 0 2px 8px; }
+.checkRun[data-verdict="different"] { border-color: #cca475; }
+.checkRun p { margin: 3px 0; overflow-wrap: anywhere; }
+.checkRunTop { flex-wrap: wrap; }
+.checkRunTop time { color: var(--muted); font-size: 11px; margin-right: auto; }
+.checkDifferences { margin: 6px 0; padding: 0; list-style: none; }
+.checkDifferences li { padding: 3px 0; overflow-wrap: anywhere; }
+.checkDifferences li:focus-visible { outline: 2px solid #47745b; outline-offset: -1px; border-radius: 3px; background: #edf3ee; }
+.checkDifferences li b { font-size: 11px; }
+.checkDifferences li span { margin-right: 7px; color: var(--muted); }
+.checkTable { overflow: auto; max-height: 220px; margin: 4px 0; }
+.checkTable table { border-collapse: collapse; width: max-content; min-width: 100%; }
+.checkTable th,.checkTable td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #e1e4dc; max-width: 20em; overflow-wrap: anywhere; }
+.checkRemove { justify-content: flex-end; color: #6d7069; font-size: 11px; margin-top: 3px; }
+.checkHistory > details { margin: 5px 0 0 9px; }
+@media (max-width: 1050px) {
+  .previewChecks { max-height: 48%; }
+  .checkHeader { padding-block: 2px; min-height: 26px; }
+  .chatSplit.withPreview > .previewPane:has(.previewChecks) { flex-basis: 62%; }
+}

@@ -1,0 +1,67 @@
+.guideLaunch {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.guideLaunch:hover { background: #f0f3ed; }
+.guide { font-size: 13px; line-height: 1.6; display: grid; gap: 12px; }
+.guideScenes, .guidePeople, .guideBottom, .guideLabel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guideScenes { padding: 3px; border-radius: 10px; background: #f0f1ec; gap: 2px; }
+.guideScenes button {
+  flex: 1 0 auto;
+  padding: 6px;
+  text-align: center;
+  border-radius: 7px;
+  color: #536254;
+}
+.guideScenes button[aria-pressed=true] {
+  background: white;
+  box-shadow: 0 1px 3px #20301c23;
+  color: var(--accent);
+  font-weight: 600;
+}
+.guideHint, .guideWarning { color: #586458; margin: 0; }
+.guideWarning { color: #84561d; }
+.guide textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 60px;
+  max-height: 22vh;
+  background: white;
+  border: 1px solid #d5dad1;
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+.guideLabel, .guideBottom { justify-content: space-between; }
+.guide small, .guideLabel span { color: var(--muted); font-size: 12px; }
+.guidePeople { gap: 7px; max-height: 23vh; overflow-y: auto; padding: 3px; margin: -3px; }
+.guidePeople button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.guidePeople button:disabled:not([aria-pressed=true]) { opacity: .58; }
+.guidePeople button[aria-pressed=true] { border-color: var(--accent); background: #eaf5ee; color: var(--accent); }
+.guidePreview { padding: 12px; background: #f2f5ef; border-radius: 10px; overflow-wrap: anywhere; }
+.guidePreview div { margin-top: 3px; }
+.guideBottom .actions { margin-left: auto; gap: 6px; }
+@media (max-width: 480px) {
+  .guideScenes button { padding: 6px 3px; font-size: 12px; }
+  .guide { gap: 10px; padding: 14px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .guidePeople button, .guideScenes button { transition: background-color .13s ease, border-color .13s ease; }
+}

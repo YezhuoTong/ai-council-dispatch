@@ -1,0 +1,59 @@
+.compareAdvice {
+  display: inline-flex; gap: 4px; align-items: center; flex: 0 0 auto; padding: 1px 5px;
+  color: #355a40; border: 0; border-radius: 4px; background: transparent; font-size: 12px;
+}
+.compareAdvice:hover { background: #e6eee4; }
+.comparisonBody { padding: 14px 18px 16px; }
+.comparisonQuestion { margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+.comparisonQuestion summary, .comparisonChecks summary { cursor: pointer; }
+.comparisonQuestion p { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comparisonColumns { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.adviceColumn {
+  display: flex; flex-direction: column; min-width: 0; padding: 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff; color: var(--ink);
+}
+.adviceColumn > header { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.adviceColumn h3 { margin: 0; font-size: 14px; }
+.adviceColumn > header span { font-size: 11px; color: var(--muted); }
+.comparisonReport { max-height: min(52vh, 520px); overflow-y: auto; }
+.comparisonSummary, .adviceColumn li {
+  font: inherit; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
+}
+.comparisonChecks, .comparisonIssues { margin: 11px 0 0; font-size: 12px; }
+.comparisonChecks { color: #5c685c; }
+.comparisonIssues h4 { margin: 0; color: #815d20; font-size: 12px; }
+.adviceColumn ul { margin: 4px 0 0; padding-left: 18px; }
+.comparisonQuoteActions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; }
+.comparisonQuoteActions .light, .comparisonBody footer .light { font-size: 12px; }
+.comparisonBody footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.comparisonBody footer span { color: var(--muted); font-size: 12px; }
+.comparisonBody footer button { flex-shrink: 0; }
+.comparisonOptions { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+.comparisonOptions .comparisonQuestion { margin-bottom: 0; }
+.modal:has(.blindReading)::backdrop { backdrop-filter: blur(7px); background: #d3d9d2cd; }
+.blindHint { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.adviceColumn > header .blindSlot { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); font-size: 14px; }
+.adviceColumn:has(.blindPicked) { border-color: #87a891; }
+.adviceColumn:has(.blindPicked) .blindSlot { background: #e8f3ec; color: #2a543c; border-color: #c4decd; }
+.blindPicked { margin-left: auto; padding: 3px 8px; border-radius: 6px; background: #e8f3ec; font-size: 12px; color: #355a40; }
+.comparisonBody footer .quotePickedAdvice { display: inline-flex; gap: 5px; align-items: center; background: #305741; color: #fff; border-color: #305741; }
+.comparisonBody footer .quotePickedAdvice:hover { background: #244733; }
+.comparisonBody footer .quotePickedHint { color: #815d20; }
+.blindBallot { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 11px 15px; padding-top: 15px; font-size: 13px; }
+.blindBallot fieldset { grid-column: 1/-1; margin: 0; padding: 0; border: 0; }
+.blindBallot legend { font-weight: 600; margin-bottom: 6px; }
+.blindChoices { display: flex; gap: 6px; flex-wrap: wrap; }
+.blindChoices label { display: flex; align-items: center; gap: 4px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
+.blindChoices label:has(input:checked) { border-color: #718d77; background: #eaf0e8; }
+.blindChoices input { margin: 0; accent-color: #42684e; }
+.blindReason { display: flex; align-items: center; gap: 6px; }
+.blindReason input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; background: white; }
+.blindRecord { margin-bottom: 12px; border-left: 3px solid #879f85; padding: 4px 10px; font-size: 13px; }
+.blindRecord p { margin: 3px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.blindRecord time { font-size: 11px; color: var(--muted); }
+.blindBallot [role=alert] { grid-column: 1/-1; color: #963c31; }
+@media (max-width: 760px) {
+  .comparisonColumns { grid-template-columns: minmax(0,1fr); }
+  .comparisonBody { padding: 10px; }
+  .comparisonBody footer { flex-wrap: wrap; }
+}

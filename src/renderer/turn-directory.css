@@ -1,0 +1,41 @@
+.roundCount, .roundPeople button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  background: #f0f3ed;
+  color: #42604c;
+  font-size: 12px;
+  border-radius: 7px;
+}
+.roundCount { flex: none; }
+.roundCount:hover, .roundPeople button:hover { background: #e5eee4; }
+.roundDirectory > div, .roundJump > span:first-child, .roundPeople {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.roundDirectory > div { justify-content: flex-end; }
+.roundDirectory input { flex: 1; min-width: 100px; padding: 6px 10px; font-size: 13px; border: 1px solid var(--line); border-radius: 7px; }
+.roundDirectory ol { padding: 0; margin: 0; list-style: none; }
+.roundDirectory li { padding: 10px 0; }
+.roundDirectory li + li { border-top: 1px solid var(--line); }
+.roundJump { width: 100%; padding: 7px; border-radius: 8px; text-align: left; }
+.roundJump:hover { background: #f3f5ef; }
+.roundJump > span:first-child { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.roundJump strong { color: var(--ink); }
+.roundJump small { margin-left: auto; font-size: 12px; color: var(--accent); }
+.roundJump > span:last-child {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  line-height: 1.6;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.roundPeople { padding: 3px 7px; }
+.roundPeople button { max-width: 100%; overflow-wrap: anywhere; }
+.roundPeople small { color: var(--muted); font-size: 11px; flex: none; }

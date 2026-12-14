@@ -1,0 +1,48 @@
+.pastResolution {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: -6px 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.resolutionHistory {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.resolutionHistory[open] { flex-basis: 100%; }
+.resolutionCard .resolutionHistory { margin-top: 10px; }
+.resolutionHistory summary { width: fit-content; cursor: pointer; }
+.pastResolution summary { margin-left: auto; }
+.resolutionHistory summary:hover { color: var(--ink); }
+.resolutionHistory ol {
+  border-top: 1px solid var(--line);
+  margin: 7px 0 0;
+  padding: 3px 0 0;
+  list-style: none;
+}
+.resolutionHistory li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 4px 0;
+}
+.resolutionHistory li span { min-width: 4em; color: var(--ink); }
+.resolutionHistory li button, .pastResolution > button {
+  color: var(--accent);
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.resolutionHistory li button {
+  flex: 1 1 10em;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resolutionHistory li button:hover, .pastResolution > button:hover { text-decoration: underline; }

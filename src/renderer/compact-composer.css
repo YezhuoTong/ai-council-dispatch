@@ -1,0 +1,86 @@
+/* When the preview is above the editor, reserve room for the draft rather
+   than letting a long quote or an attachment shrink to a few pixels. */
+@media (max-width: 1050px) and (max-height: 760px) {
+  .chatSplit.withPreview:has(.draftMaterials, .refList) {
+    --draft-room: 288px;
+    &:has(.draftAdviceNotices, .materialWarning, .plainMentions) {
+      --draft-room: 318px;
+    }
+    > .previewPane {
+      max-height: max(136px, calc(100% - var(--draft-room)));
+    }
+    .previewEmpty {
+      min-height: 0;
+      padding-block: 4px;
+      gap: 4px;
+    }
+    .previewEmpty svg { height: 18px; }
+  }
+}
+
+/* A split pane can be short or narrow even in a full-size window. */
+.chatMain:has(.draftMaterials, .refList) {
+  container: draft-pane / size;
+}
+@container draft-pane (height < 560px) or ((width < 540px) and (height < 815px)) {
+  .chatSplit:has(.draftMaterials, .refList) {
+    .thread { padding-block: 8px; }
+    .turnGuide { margin-bottom: 4px; padding-block: 2px; }
+    .chatMain:has(.turnGuide) .composerArea { max-height: calc(100% - 56px); }
+    .composerFoot { min-height: 26px; }
+    .independentHint { padding-block: 2px; margin-bottom: 2px; }
+
+    /* Each list scrolls separately. Keep the whole box scrollable too when
+       several notices or large text need more space. */
+    .composerBox {
+      container: draft / inline-size;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      overflow-y: auto;
+      scroll-padding-bottom: 38px;
+      scrollbar-width: thin;
+    }
+    .composerBox > * { grid-column: 1 / -1; }
+    .proofButton { margin-top: 1px; }
+    .draftMaterials, .refList {
+      max-height: min(18vh, 118px);
+      scrollbar-width: thin;
+    }
+    .draftMaterials {
+      min-height: 60px;
+      margin-block: 2px;
+    }
+    .draftMaterials .materialItem { padding: 3px 6px; gap: 5px; }
+    .draftMaterials .materialExcerpt { max-height: 34px; line-height: 17px; }
+    .refList {
+      min-height: 36px;
+      padding: 4px 8px;
+      align-content: flex-start;
+    }
+    .draftAdviceNotices {
+      min-height: 31px;
+      max-height: 55px;
+    }
+    .draftAdviceNotices > div { padding-block: 3px; }
+    .materialWarning, .editor, .plainMentions, .composeTools { order: 1; }
+    .editor { max-height: 73px; line-height: 1.55; padding-block: 4px 2px; }
+    .plainMentions { max-height: 44px; }
+    .composeTools {
+      position: sticky;
+      bottom: 0;
+      background: white;
+    }
+    @container draft (min-width: 428px) {
+      .composerBox:has(.draftMaterials):has(.refList) {
+        .draftMaterials { grid-column: 1; }
+        .refList { grid-column: 2; padding-left: 0; }
+      }
+    }
+    @container draft (width < 428px) {
+      .draftAdviceNotices {
+        min-height: 60px;
+        max-height: 76px;
+      }
+    }
+  }
+}

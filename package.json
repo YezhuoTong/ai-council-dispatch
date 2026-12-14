@@ -1,0 +1,33 @@
+{
+  "name": "ai-council-dispatch",
+  "productName": "AI Council Studio Dispatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local desktop workbench for delegating coding tasks, comparing proposals and reviewing artifacts.",
+  "main": "src/main/desktop.mjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test tests/*.test.mjs",
+    "package:win": "npm run build && node scripts/package-win.mjs",
+    "check": "tsc --noEmit",
+    "demo": "node --test --test-name-pattern=\"real stdio MCP\" tests/engine.test.mjs",
+    "smoke": "npm run build && node e2e/first-run.mjs",
+    "badges": "node scripts/badges.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.6.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  },
+  "license": "MIT"
+}

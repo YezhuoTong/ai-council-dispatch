@@ -1,0 +1,17 @@
+.humanReviewItems { list-style: none; padding: 0 !important; margin: 4px 0; }
+.humanItem { padding: 6px 0; font-size: 12px; }
+.humanItem + .humanItem { border-top: 1px solid var(--line); }
+.humanItemText { white-space: pre-wrap; overflow-wrap: anywhere; }
+.humanActions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; margin: 4px 0; }
+.humanActions button { color: #355a41; font-size: 12px; padding: 2px 6px; border: 1px solid #d5ddd1; border-radius: 5px; background: #fff; }
+.humanActions button:hover:not(:disabled) { background: #edf4e9; }
+.humanActions button:disabled { opacity: .55; }
+.humanState, .humanHistory { color: #676b63; font-size: 11px; }
+.humanState.verified { color: #365f40; font-weight: 600; }
+.humanState.revision_requested { color: #865231; }
+.humanRevision { margin: 5px 0; max-width: 34em; }
+.humanRevision label { display: block; color: #41483d; }
+.humanRevision textarea { display: block; width: 100%; margin-top: 4px; padding: 6px; border: 1px solid #cdd7c9; border-radius: 5px; resize: vertical; }
+.humanHistory summary { width: fit-content; }
+.humanHistory ol { padding-left: 18px; margin: 4px 0; }
+.humanHistory li span { display: block; white-space: pre-wrap; }

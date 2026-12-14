@@ -1,0 +1,57 @@
+.materialList {
+  display: grid; gap: 5px; min-width: 0; margin: 7px 0; padding: 0;
+  list-style: none; text-align: left;
+}
+.draftMaterials { margin: 4px 8px; max-height: min(28vh, 185px); overflow-y: auto; }
+.draftAdviceNotices { margin: 2px 8px; max-height: min(18vh, 112px); overflow-y: auto; font-size: 12px; }
+.draftAdviceNotices > div {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; padding: 5px 9px;
+  color: #77501d; background: #fff7e7; border-radius: 8px; line-height: 1.55;
+}
+.draftAdviceNotices > div + div { margin-top: 4px; }
+.draftAdviceNotices > [data-undo-group] { color: #31593f; background: #eff6ef; }
+.draftAdviceNotices span { flex: 1 1 225px; }
+.draftAdviceNotices button {
+  border: 0; border-radius: 5px; background: transparent; padding: 3px 5px;
+  font: inherit; white-space: nowrap; color: inherit;
+}
+.draftAdviceNotices button:first-of-type { font-weight: 650; color: var(--accent); }
+.draftAdviceNotices button:hover:not(:disabled) { background: #294d3810; }
+.materialItem {
+  display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 7px 9px;
+  background: #f5f7f3; border: 1px solid #dfe6dc; border-radius: 8px; color: var(--ink);
+}
+.materialItem > svg { flex: 0 0 auto; margin-top: 2px; color: #52705c; }
+.materialDetail { flex: 1; min-width: 0; }
+.materialCheck { flex: 1; min-width: 0; }
+.materialCheck summary { cursor: pointer; color: #244b35; font-size: 12px; font-weight: 650; }
+.materialCheck pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 6px 0; }
+.materialExcerpt { display: block; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 3.2em; overflow-y: auto; color: #536254; font-size: 12px; }
+.materialSource, .materialLabel { display: flex; gap: 5px; align-items: center; font-weight: 650; font-size: 12px; color: #244b35; }
+.materialSource { border: 0; padding: 0; background: transparent; }
+.materialSource:hover { text-decoration: underline; }
+.materialDetail small { font-size: 10px; font-weight: 500; color: var(--muted); }
+.materialDetail input { width: 100%; margin-top: 3px; border: 0; border-bottom: 1px solid #bdcdbd; background: transparent; padding: 3px 1px; font-size: 12px; }
+.materialThumb { background: transparent; padding: 0; border: 0; flex: 0 0 auto; align-self: center; cursor: zoom-in; }
+.materialThumb img, .materialThumbFallback { width: 66px; height: 39px; display: block; object-fit: contain; border: 1px solid #d7dfd7; border-radius: 4px; background: white; }
+.materialThumbFallback { display: grid; place-items: center; }
+.materialImageViewer { overflow: auto; }
+.materialImageViewer img { display: block; width: auto; height: auto; margin: auto; max-width: 100%; }
+.materialImageViewer small { display: block; margin-top: 8px; overflow-wrap: anywhere; color: var(--muted); }
+.materialRemove { width: 21px; height: 21px; display: grid; place-items: center; border: 0; background: transparent; flex: 0 0 auto; border-radius: 4px; color: #667368; }
+.materialRemove:hover { background: #e0eae0; }
+.receiptSourceToggle { border: none; background: transparent; color: #556b59; padding: 2px 0; font-size: 11px; }
+.receiptSourceToggle:hover { text-decoration: underline; }
+.rawReceipt { font-family: inherit; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quoteSelection { position: fixed; z-index: 20; display: flex; align-items: center; gap: 5px; border-radius: 6px; border: 0; padding: 6px 10px; color: white; background: #294d38; box-shadow: 0 3px 12px #203a2b33; font-size: 12px; }
+.materialWarning { margin: 3px 10px; color: #755022; font-size: 11px; }
+.handoffMaterials > small { color: #46694e; }
+.previewCapture { background: transparent; color: #3e5744; border: 1px solid transparent; border-radius: 5px; display: flex; gap: 5px; align-items: center; padding: 3px 5px; font-size: 12px; white-space: nowrap; }
+.previewCapture:hover, .previewCapture[aria-pressed="true"] { border-color: #bfcfbe; background: #e9f1e7; }
+.previewCapture:disabled { opacity: .5; }
+.previewSurface { position: relative; flex: 1; min-height: 0; width: 100%; border-top: 1px solid var(--line); }
+.previewPane .previewSurface iframe { display: block; width: 100%; height: 100%; border: 0; }
+.captureOverlay { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; }
+.captureOverlay:focus-visible { outline: 2px solid #3c7254; outline-offset: -2px; }
+.captureHelp { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); pointer-events: none; background: #263d30; color: white; padding: 4px 9px; border-radius: 5px; white-space: nowrap; font-size: 12px; }
+.captureOutline { position: absolute; outline: 2px solid #417650; box-shadow: 0 0 0 100vmax #203b3040; pointer-events: none; }

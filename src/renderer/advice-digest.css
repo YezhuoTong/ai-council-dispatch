@@ -1,0 +1,32 @@
+.inboxLine:has(+ .adviceDigest) {flex-wrap:wrap; align-items:center; margin-bottom:8px}
+.adviceDigest {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+  gap:8px; align-items:start; margin-bottom:20px;
+}
+.adviceDigest details {
+  min-width:0; border:1px solid #e1e6de; border-radius:10px; background:#fff;
+  overflow-wrap:anywhere; color:#2c3c31;
+}
+.adviceDigest summary {
+  display:flex; align-items:center; gap:8px; min-height:40px;
+  padding:8px 10px; font-size:13px; font-weight:550; cursor:pointer;
+}
+.adviceDigest summary:hover { background:#f6f8f4; border-radius:inherit }
+.adviceDigest summary b, .materialSlot {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:21px; padding:2px 6px; background:#eef1ec;
+  color:#46594a; font-size:12px; font-weight:650; border-radius:5px;
+}
+.adviceDigest summary span {flex:1; min-width:0}
+.adviceDigest details:not([open]) summary span {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.adviceDigest summary::after {content:""; width:5px; height:5px; border:solid #879486; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:0 3px 3px}
+.adviceDigest [open] summary::after {transform:rotate(225deg); margin-bottom:0}
+.adviceDigest [open] {grid-column:1/-1}
+.adviceDigest details div {padding:2px 13px 13px; font-size:13px; line-height:1.75; white-space:pre-wrap}
+.adviceDigest .chosenSlot {border-color:#b6cdb9; background:#f7faf6}
+.adviceDigest .chosenSlot b {background:#315c43; color:white}
+.adviceDigest small {font-size:11px; color:#366249; flex-shrink:0}
+.materialSource:has(.materialSlot) {flex-wrap:wrap}
+.adviceUncertain, .adviceCorrection {margin:6px 0 12px; color:#647463; font-size:12px}
+.adviceUncertain summary {cursor:pointer; color:#80542d}
+.adviceUncertain .markdown {color:var(--ink)}

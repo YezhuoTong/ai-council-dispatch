@@ -1,0 +1,146 @@
+/* Keep the popup inside the workbench, even when a long draft or a stack of
+   quoted materials occupies most of the window above the input. */
+.composerArea .mentionMenu {
+  container-type: inline-size;
+  bottom: min(calc(100% + 7px), calc(100vh - 230px));
+  max-height: min(432px, 52vh, max(152px, calc(100vh - 100% - 85px)));
+  padding: 6px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: light-dark(#fff, #202623);
+  border-color: light-dark(#dce1d7, #454e49);
+  box-shadow: 0 5px 20px #243a2917;
+}
+.composerArea .mentionMenu[data-large=true] {
+  --face-side: 44px;
+  max-height: min(564px, 62vh, max(152px, calc(100vh - 100% - 85px)));
+}
+.composerArea .mentionMenu > button {
+  height: calc(var(--face-side, 32px) + 6px);
+  padding: 0 9px;
+  gap: 10px;
+  border-radius: 8px;
+  color: light-dark(#23332b, #eef5f1);
+}
+.composerArea .mentionMenu .mentionChoiceHint {
+  padding: 3px 8px 6px;
+  font-size: 12px;
+  color: light-dark(#52615b, #bccbc3);
+}
+.composerArea .mentionMenu:has(.mentionChoiceHint) > button:hover:not(.focus) {
+  background: light-dark(#f3f6f2, #2d3630);
+}
+.composerArea .mentionMenu b {
+  font-size: 13px;
+  max-width: 40%;
+  min-width: 0;
+}
+.composerArea .mentionMenu button > span.mentionModel {
+  min-width: 0;
+  font-size: 12px;
+  color: light-dark(#5c6861, #bdc9c1);
+}
+.composerArea .mentionMenu small {
+  flex: none;
+  max-width: 32%;
+  font-size: 11px;
+  color: light-dark(#765d4c, #e1be9f);
+}
+.composerArea .mentionMenu small[data-access='read-only'] {
+  color: light-dark(#52615b, #bccbc3);
+}
+.composerArea .mentionMenu small[data-access='workspace-write'] {
+  color: light-dark(#216048, #a4e1b8);
+  font-weight: 600;
+}
+.composerArea .mentionMenu [aria-disabled='true'] b {
+  color: light-dark(#66716a, #b2bdb6);
+}
+.composerArea .mentionMenu [aria-disabled='true'] .avatar {
+  opacity: .66;
+}
+.composerArea .mentionMenu button.focus {
+  background: light-dark(#e2f1e7, #2a4739);
+  box-shadow: inset 3px 0 light-dark(#28654c, #8bd1a9);
+}
+.composerArea .mentionMenu button.focus[aria-disabled='true'] {
+  background: light-dark(#f3f2ef, #333632);
+  box-shadow: inset 3px 0 light-dark(#928b7f, #a5a095);
+}
+/* A preview pane can make the composer narrow even on a wide screen. */
+@container (max-width: 480px) {
+  .composerArea .mentionMenu > button {
+    display: grid;
+    grid-template-columns: var(--face-side, 32px) minmax(0, 1fr) fit-content(36%);
+    grid-template-rows: 18px 15px;
+    align-content: center;
+    gap: 0 8px;
+    padding-inline: 7px;
+  }
+  .composerArea .mentionMenu .avatar {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .composerArea .mentionMenu b {
+    grid-area: 1 / 2;
+    line-height: 18px;
+    max-width: none;
+  }
+  .composerArea .mentionMenu button > span.mentionModel {
+    grid-area: 2 / 2;
+    line-height: 15px;
+    font-size: 11px;
+  }
+  .composerArea .mentionMenu small {
+    grid-area: 1 / 3 / 3 / 4;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (forced-colors: active) {
+  .composerArea .mentionMenu button.focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+.mentionPreview {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  background: #fffefa;
+  width: min(270px, calc(100vw - 16px));
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 9px 13px;
+  padding: 14px;
+  color: #23332b;
+  border: 1px solid #d5dccf;
+  border-radius: 16px;
+  box-shadow: 0 8px 26px #16261621;
+  overflow-wrap: anywhere;
+}
+.mentionPreview > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+.mentionPreview b, .mentionPreview p, .mentionPreview > small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mentionPreview > p, .mentionPreview > small { grid-column: 1/-1; }
+.mentionPreview > p { -webkit-line-clamp: 3; font-size: 13px; line-height: 1.65; }
+.mentionPreview > p:empty { display: none; }
+.mentionPreview > small { border-top: 1px solid var(--line); padding-top: 7px; }
+.mentionPreview kbd {
+  padding: 1px 5px;
+  color: #27604b;
+  background: #e7f2eb;
+  border-radius: 4px;
+  font: 12px/1.5 Consolas, monospace;
+}

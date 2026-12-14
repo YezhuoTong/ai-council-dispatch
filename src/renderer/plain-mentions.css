@@ -1,0 +1,27 @@
+.plainMentions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin: 0 12px 4px;
+  padding: 2px 3px;
+  max-height: min(76px, 16vh);
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #626e60;
+  overflow-wrap: anywhere;
+}
+.plainMentions > span {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 6px;
+}
+.plainMentions button {
+  background: #edf4ed;
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+.plainMentions button:hover { background: #e2eee4; }
